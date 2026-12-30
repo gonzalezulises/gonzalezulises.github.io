@@ -97,6 +97,12 @@ figcaption{color:var(--mut);font-size:.9375rem;margin-top:8px}
 .lk{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 8px;font-weight:600;text-decoration:none}.lk:hover{text-decoration:underline}
 .more{margin-top:32px}
 .peek{position:fixed;left:0;top:0;width:340px;height:auto;border-radius:8px;border:1px solid var(--line);pointer-events:none;z-index:15;will-change:transform}
+/* tecnologías */
+.tech{padding-top:0;scroll-margin-top:32px}
+.groups{margin-top:28px}
+.groups>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:12px 40px;padding:22px 0;border-top:1px solid var(--line)}
+.groups ul{display:flex;flex-wrap:wrap;gap:8px}
+.groups li{border:1px solid var(--line);border-radius:6px;padding:5px 11px;font:500 .875rem/1.5 "JetBrains Mono",Consolas,monospace}
 /* consola */
 .green .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,5vw,80px);align-items:start}
 .green p{margin-top:16px;max-width:32em}
@@ -131,13 +137,13 @@ dialog::backdrop{background:rgba(5,8,6,.8)}
 .nav .wrap{flex-wrap:wrap;gap:0;padding-top:8px}.nav nav{order:3;width:calc(100% + 24px);margin-inline:-12px;overflow-x:auto}html{scroll-padding-top:97px}
 .hero{display:block;min-height:0;padding-top:56px}.lead{max-width:40rem}
 .map{position:relative;inset:auto;height:clamp(400px,70vw,560px);margin-top:24px}.hint{position:static;padding:14px 20px 32px;text-align:center}
-.panel{grid-template-columns:1fr}
+.panel,.groups>div{grid-template-columns:1fr}
 .facts{grid-template-columns:1fr 1fr}.cv{grid-template-columns:1fr 1fr}.years{grid-column:1/-1}
 .rows li{grid-template-columns:minmax(0,1fr) auto;gap:4px 20px}.rows li>div{grid-column:1/-1}.tipo{grid-row:1}.rows li>.stack{grid-row:1;grid-column:2;text-align:right}.links{grid-column:1/-1;justify-content:flex-start;margin-left:-8px}
 .green .wrap{grid-template-columns:1fr}
 }
 @media (max-width:560px){
-.big{margin-bottom:64px}.acts .btn{flex:1 1 auto}.more .btn{white-space:normal;text-align:center;padding-block:10px}.nav nav a{padding:0 10px;font-size:1rem}.cv{grid-template-columns:1fr;gap:28px}.facts{gap:32px 20px}
+.big{margin-bottom:64px}.acts .btn{flex:1 1 auto}.more .btn{white-space:normal;text-align:center;padding-block:10px}.nav nav a{padding:0 10px;font-size:1rem}.nav nav a[href="#tecnologias"]{display:none}.cv{grid-template-columns:1fr;gap:28px}.facts{gap:32px 20px}
 .rows li>.stack{grid-row:auto;grid-column:1/-1;text-align:left}.hint{font-size:.9375rem}
 .bar .btn.line[target]{font-size:0;gap:0;width:46px;padding:0}.bar .btn[target] .i{font-size:1rem}
 dialog{width:100vw;height:100dvh;border:0;border-radius:0}
