@@ -150,3 +150,4 @@ dialog{width:100vw;height:100dvh;border:0;border-radius:0}
 }
 .hint{display:none}.js .hint{display:block}.touch{display:none}@media (hover:none){.peek,.mouse{display:none}.touch{display:inline}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (min-width:900px){.tabs{flex-wrap:wrap;overflow:visible}}
