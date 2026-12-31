@@ -17,6 +17,9 @@ $$("[data-demo]").forEach(b => b.onclick = () => showDemo(b.dataset.demo, b.data
 
 /* Pestañas (patrón de 21st: Featured Project Hero) */
 const tabs = $$("[role=tab]"), panels = $$("[role=tabpanel]");
+// Desde 900 px la lista es vertical y se recorre con las flechas de arriba y abajo.
+const tall = matchMedia("(min-width:900px)"), turn = () => tabs[0].parentElement.setAttribute("aria-orientation", tall.matches ? "vertical" : "horizontal");
+turn(); tall.onchange = turn;
 const pick = (i, focus) => tabs.forEach((t, k) => {
   const on = k === i; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; panels[k].hidden = !on; panels[k].classList.toggle("in", on);
   if (on && focus) { t.focus({ preventScroll: true }); t.scrollIntoView({ inline: "nearest", block: "nearest" }); }
@@ -24,7 +27,7 @@ const pick = (i, focus) => tabs.forEach((t, k) => {
 pick(0); panels[0].classList.remove("in");
 tabs.forEach((t, i) => {
   t.onclick = () => pick(i, true);
-  t.onkeydown = e => { const n = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 }[e.key]; if (n !== undefined) { e.preventDefault(); pick(n, true); } };
+  t.onkeydown = e => { const next = (i + 1) % tabs.length, prev = (i - 1 + tabs.length) % tabs.length; const n = { ...(tall.matches ? { ArrowDown: next, ArrowUp: prev } : { ArrowRight: next, ArrowLeft: prev }), Home: 0, End: tabs.length - 1 }[e.key]; if (n !== undefined) { e.preventDefault(); pick(n, true); } };
 });
 
 /* Cifras: cuentan una vez al entrar en pantalla */
